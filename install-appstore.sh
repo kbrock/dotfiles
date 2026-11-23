@@ -19,7 +19,7 @@ fi
 
 echo "Installing Mac App Store applications..."
 mas install 890031187  # Marked 2 - Markdown preview
-mas install 1545870783 # Color Picker - Pick colors from anywhere on screen
+mas install 1545870783 # System Color Picker
 
 # this is slow, install last
 mas install 497799835  # Xcode - Apple's integrated development environment
