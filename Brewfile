@@ -179,4 +179,6 @@ if ENV["HOMEBREW_WORK"]
   brew "ffmpeg@5" # Keg-only; pinned to match prod
   brew "shared-mime-info" # MIME database for the marcel gem
   brew "ollama" # Run large language models locally
+  # tap "heroku/brew"
+  # brew "heroku/brew/heroku" # Heroku CLI (official tap bundles its own node; core formula pulls in brew node)
 end
