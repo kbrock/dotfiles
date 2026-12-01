@@ -122,11 +122,21 @@ if [ "$IS_MAC" == "true" ]; then
 		osacompile -o "$HOME/Applications/Restart skhd.app" "$DIR/.config/skhd/Restart skhd.applescript"
 	fi
 
-	# Dock apps. Activity Monitor and Restart skhd are mouse-only recovery when the keyboard is stuck
+	# Clickable hang triage: names Not Responding apps, saves samples + logs, then offers Force Quit / Restart skhd
+	if [ -f "$DIR/.config/hang-check/hang-check.sh" ] && command -v swiftc >/dev/null; then
+		app="$HOME/Applications/Hang Check.app"
+		osacompile -o "$app" "$DIR/.config/hang-check/Hang Check.applescript"
+		cp "$DIR/.config/hang-check/hang-check.sh" "$app/Contents/Resources/"
+		swiftc -O -o "$app/Contents/Resources/unresponsive" "$DIR/.config/hang-check/unresponsive.swift"
+		codesign --force --sign - "$app"
+	fi
+
+	# Dock apps. Activity Monitor, Restart skhd and Hang Check are mouse-only recovery when the keyboard is stuck
 	add_to_dock "/Applications/Rex.app"
 	add_to_dock "/Applications/Alfred 5.app"
 	add_to_dock "/System/Applications/Utilities/Activity Monitor.app"
 	add_to_dock "$HOME/Applications/Restart skhd.app"
+	add_to_dock "$HOME/Applications/Hang Check.app"
 	if [ "$DOCK_CHANGED" == "true" ]; then killall Dock; fi
 
 	# Link Claude Code configuration
