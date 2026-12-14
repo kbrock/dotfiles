@@ -14,5 +14,11 @@
   "effortLevel": "medium",
   "theme": "dark",
   "switchModelsOnFlag": false,
-  "terminalProgressBarEnabled": true
+  "terminalProgressBarEnabled": true,
+  "autoCompactWindow": 1000000,
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  }
 }
