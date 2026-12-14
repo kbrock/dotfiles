@@ -51,7 +51,8 @@ ctrl + alt + cmd - d : skhd -k "cmd + shift - 0x1E"
 #   shift-j  left two thirds          shift-l  right two thirds
 #   i        top half                 ;        right third
 #   ,        bottom half              '        far right fifth
-#   m        lower left sixth         .        lower right eighth
+#   m        lower left sixth         .        lower right 500x375 px
+#   shift-c  center half
 #
 # Escape leaves the mode without moving anything.
 window < escape ; default
@@ -67,7 +68,8 @@ window < 0x29 : $HOME/dotfiles/.config/skhd/place-window 0.6667 0 0.3333 1; skhd
 window < 0x27 : $HOME/dotfiles/.config/skhd/place-window 0.8 0 0.2 1; skhd -k "escape"
 window < k : $HOME/dotfiles/.config/skhd/place-window 0.3333 0 0.3333 1; skhd -k "escape"
 window < c : $HOME/dotfiles/.config/skhd/place-window 0.3333 0 0.3333 1; skhd -k "escape"
-window < 0x2F : $HOME/dotfiles/.config/skhd/place-window 0.75 0.5 0.25 0.5; skhd -k "escape"
+window < shift - c : $HOME/dotfiles/.config/skhd/place-window 0.25 0 0.5 1; skhd -k "escape"
+window < 0x2F : $HOME/dotfiles/.config/skhd/place-window -500 -375 500 375; skhd -k "escape"
 window < 0x24 : $HOME/dotfiles/.config/skhd/place-window 0.3333 0 0.3333 1; skhd -k "escape"
 window < 0x4C : $HOME/dotfiles/.config/skhd/place-window 0.3333 0 0.3333 1; skhd -k "escape"
 window < m : $HOME/dotfiles/.config/skhd/place-window 0 0.5 0.3333 0.5; skhd -k "escape"

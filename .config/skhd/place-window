@@ -1,16 +1,23 @@
 #!/usr/bin/osascript -l JavaScript
-// Place the front window. Args: x y w h as fractions of the usable screen area (below the menu bar).
-// Example: place-window 0.5 0 0.5 1   (right half)
+// Place the front window within the usable screen area (below the menu bar).
+// Args: x y w h. Each value with magnitude <= 1 is a fraction of the screen; larger values are pixels.
+// A negative x or y is measured from the right or bottom edge.
+// Examples: place-window 0.5 0 0.5 1        (right half)
+//           place-window -500 0.5 500 0.5   (500px wide, bottom right)
 ObjC.import('AppKit');
 
 function run(argv) {
-  const [fx, fy, fw, fh] = argv.map(Number);
+  const [ax, ay, aw, ah] = argv.map(Number);
   const frame = $.NSScreen.mainScreen.visibleFrame;
   const primaryHeight = $.NSScreen.screens.objectAtIndex(0).frame.size.height;
   const top = primaryHeight - (frame.origin.y + frame.size.height);
+  const sw = frame.size.width, sh = frame.size.height;
+
+  const len = (v, total) => Math.abs(v) <= 1 ? v * total : v;
+  const pos = (v, total) => v < 0 ? total + len(v, total) : len(v, total);
 
   const app = Application('System Events').processes.whose({ frontmost: true })[0];
   const win = app.windows[0];
-  win.position = [frame.origin.x + fx * frame.size.width, top + fy * frame.size.height];
-  win.size = [fw * frame.size.width, fh * frame.size.height];
+  win.position = [frame.origin.x + pos(ax, sw), top + pos(ay, sh)];
+  win.size = [len(aw, sw), len(ah, sh)];
 }
